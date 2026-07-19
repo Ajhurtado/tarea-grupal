@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+
+  application:
+    name: app-customers
+  datasource:
+    url: jdbc:postgresql://localhost:5432/books20262026
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        healthCheckPath: /actuator/health
+        healthCheckInterval: 15s
+        tags: traefik.enable=true,traefik.http.routers.customers.rule=PathPrefix(`/app-customers`),traefik.http.middlewares.customers-stripprefix.stripprefix.prefixes=/app-customers,traefik.http.routers.customers.middlewares=customers-stripprefix
+  mvc:
+    cors:
+      mappings:
+        "/**":
+          allowed-origins: "http://localhost:5173,https://*.openshiftapps.com"
+          allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+          allowed-headers: "*"
+          allow-credentials: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+

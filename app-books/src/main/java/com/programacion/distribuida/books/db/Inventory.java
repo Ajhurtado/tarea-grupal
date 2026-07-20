@@ -23,16 +23,4 @@ public class Inventory {
     private Integer supplied;
     private Integer version;
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Inventory inventory = (Inventory) o;
-        return Objects.equals(book, inventory.book);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(book);
-    }
 }

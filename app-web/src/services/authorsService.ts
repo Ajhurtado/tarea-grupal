@@ -1,5 +1,5 @@
-import { authorsApi } from './api';
-import type { Author } from '../types';
+import {authorsApi} from './api';
+import type {Author} from '../types';
 
 export const authorsService = {
     list: () => authorsApi.get<Author[]>('/authors').then((r) => r.data),

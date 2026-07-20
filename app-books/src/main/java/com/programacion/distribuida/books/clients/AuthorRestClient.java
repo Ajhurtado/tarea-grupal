@@ -22,7 +22,7 @@ public interface AuthorRestClient {
     @GET
     @Path("/find/{isbn}")
     @Retry(maxRetries = 3, delay = 200)
-    @CircuitBreaker(requestVolumeThreshold = 3, delay = 5000, delayUnit = ChronoUnit.MILLIS)
+    @CircuitBreaker(requestVolumeThreshold = 4, failureRatio = 0.75, delay = 5000, delayUnit = ChronoUnit.MILLIS)
     @CircuitBreakerName("authorsCircuitBreaker")
     @Fallback(fallbackMethod = "fallbackFindByBook")
     List<AuthorDto> findByBook(@PathParam("isbn") String isbn);

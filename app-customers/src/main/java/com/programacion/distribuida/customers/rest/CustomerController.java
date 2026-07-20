@@ -50,7 +50,7 @@ public class CustomerController {
         if (customer.getEmail() != null) {
             Customer existing = customerRepository.findCustomerByEmail(customer.getEmail());
             if (existing != null) {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Email already exists");
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Email ya existe");
             }
         }
         Customer guardarCust = customerRepository.save(customer);
@@ -65,7 +65,6 @@ public class CustomerController {
             existing.setEmail(customer.getEmail());
             existing.setPhone(customer.getPhone());
             existing.setAddress(customer.getAddress());
-            // Intentionally omit createdAt update to preserve creation time if managed manually
             Customer actualizado = customerRepository.save(existing);
             return ResponseEntity.ok(actualizado);
         }).orElseGet(() -> ResponseEntity.notFound().build());

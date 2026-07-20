@@ -36,7 +36,7 @@ dependencies {
     //Service discovery
     implementation("io.quarkus:quarkus-smallrye-stork")
     implementation("io.smallrye.stork:stork-service-discovery-consul:2.6.3")
-    implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+    implementation("com.orbitz.consul:consul-client:1.5.3")
 
     //Fault tolerance
     implementation("io.quarkus:quarkus-smallrye-fault-tolerance")

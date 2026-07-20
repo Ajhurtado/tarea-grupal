@@ -23,14 +23,14 @@ public class DatabaseHealthCheck implements HealthCheck {
     public HealthCheckResponse call() {
         try (Connection connection = dataSource.getConnection()) {
             boolean valid = connection.isValid(2);
-            var builder = HealthCheckResponse.named("Database connection health check");
+            var builder = HealthCheckResponse.named("Comprobación del estado de la conexión a la base de datos");
             return valid
                     ? builder.up().withData("database", "PostgreSQL").build()
                     : builder.down().build();
         } catch (Exception e) {
-            return HealthCheckResponse.named("Database connection health check")
+            return HealthCheckResponse.named("Comprobación del estado de la conexión a la base de datos")
                     .down()
-                    .withData("error", e.getMessage() == null ? "unknown" : e.getMessage())
+                    .withData("error", e.getMessage() == null ? "desconocida" : e.getMessage())
                     .build();
         }
     }

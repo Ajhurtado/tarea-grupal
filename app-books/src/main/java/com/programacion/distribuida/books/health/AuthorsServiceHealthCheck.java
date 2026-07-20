@@ -20,7 +20,7 @@ public class AuthorsServiceHealthCheck implements HealthCheck {
         CircuitBreakerState state = maintenance.currentState("authorsCircuitBreaker");
         boolean up = state != CircuitBreakerState.OPEN;
 
-        var builder = HealthCheckResponse.named("Authors service availability")
+        var builder = HealthCheckResponse.named("Disponibilidad del servicio para autores")
                 .withData("circuitBreakerState", state.name());
 
         return up ? builder.up().build() : builder.down().build();

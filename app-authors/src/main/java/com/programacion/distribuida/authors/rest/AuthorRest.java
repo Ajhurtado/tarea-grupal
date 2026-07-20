@@ -43,17 +43,18 @@ public class AuthorRest {
                 .build();
     }
 
-    private final AtomicInteger index = new AtomicInteger(0);
+    private final AtomicInteger failureCounter = new AtomicInteger(0);
 
     @GET
     @Path("/find/{isbn}")
     public List<AuthorDto> findByBook(@PathParam("isbn") String isbn) {
-        int valor = index.getAndIncrement();
-        if(valor!=5) {
-            String msg = "Intento %d -- generando error".formatted(valor);
+        int attempts = failureCounter.getAndIncrement();
+        if(attempts < 2) {
+            String msg = "Intento %d -- generando error".formatted(attempts);
             System.out.println(msg);
             throw new RuntimeException(msg);
         }
+        failureCounter.set(0);
         return authorsRepository.findByBook(isbn)
                 .stream()
                 .peek(it -> it.setName(it.getName() + " - " + port))

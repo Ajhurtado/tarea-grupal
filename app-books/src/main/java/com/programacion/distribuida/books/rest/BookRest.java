@@ -60,7 +60,7 @@ public class BookRest {
     }
 
     @POST
-    public Response create(@Valid Book book) {
+    public Response create(Book book) {
         bookRepository.persist(book);
         var uri = UriBuilder.fromResource(BookRest.class)
                 .path(book.getIsbn())
@@ -70,7 +70,7 @@ public class BookRest {
 
     @PUT
     @Path("/{isbn}")
-    public Response update(@PathParam("isbn") String isbn, @Valid Book updated) {
+    public Response update(@PathParam("isbn") String isbn, Book updated) {
         return bookRepository.findByIdOptional(isbn)
                 .map(book -> {
                     book.setTitle(updated.getTitle());

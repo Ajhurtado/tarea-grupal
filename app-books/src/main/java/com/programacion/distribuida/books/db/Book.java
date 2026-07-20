@@ -15,14 +15,11 @@ import lombok.ToString;
 @ToString
 public class Book {
 
-
     @Id
     private String isbn;
 
     private Integer version;
-
     private String title;
-
     private Double price;
 
     @OneToOne(mappedBy = "book")

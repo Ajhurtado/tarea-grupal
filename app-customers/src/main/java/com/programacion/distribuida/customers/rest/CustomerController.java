@@ -38,14 +38,14 @@ public class CustomerController {
     }
 
 
-    @GetMapping("/customers/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Customer> getCustomerById(@PathVariable Integer id) {
         return customerRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @PostMapping("/customers")
+    @PostMapping
     public ResponseEntity<?> createCustomer(@RequestBody Customer customer) {
         if (customer.getEmail() != null) {
             Customer existing = customerRepository.findCustomerByEmail(customer.getEmail());
@@ -57,21 +57,21 @@ public class CustomerController {
         return ResponseEntity.status(HttpStatus.CREATED).body(guardarCust);
     }
 
-    @PutMapping("/customers/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Customer> updateCustomer(@PathVariable Integer id, @RequestBody Customer customer) {
         return customerRepository.findById(id).map(existing -> {
-            existing.setFirtsName(customer.getFirtsName());
+            existing.setFirstName(customer.getFirstName());
             existing.setLastName(customer.getLastName());
             existing.setEmail(customer.getEmail());
             existing.setPhone(customer.getPhone());
-            existing.setAdress(customer.getAdress());
+            existing.setAddress(customer.getAddress());
             // Intentionally omit createdAt update to preserve creation time if managed manually
             Customer actualizado = customerRepository.save(existing);
             return ResponseEntity.ok(actualizado);
         }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @DeleteMapping("/customers/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCustomer(@PathVariable Integer id) {
         if (customerRepository.existsById(id)) {
             customerRepository.deleteById(id);

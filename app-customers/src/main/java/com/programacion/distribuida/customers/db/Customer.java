@@ -22,11 +22,11 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String firtsName;
+    private String firstName;
     private String lastName;
     private String email;
     private String phone;
-    private String adress;
+    private String address;
     private Date createdAt;
 
 }

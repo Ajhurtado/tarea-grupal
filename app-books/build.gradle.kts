@@ -35,16 +35,18 @@ dependencies {
     implementation("io.quarkus:quarkus-rest-client-jsonb")
     implementation("io.quarkus:quarkus-rest-client")
 
-    //Consult
+    //Service discovery
     implementation("io.quarkus:quarkus-smallrye-stork")
-    implementation("io.smallrye.stork:stork-service-discovery-static-list:2.6.3")
+    implementation("io.smallrye.stork:stork-service-discovery-consul:2.6.3")
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+
+    //Fault tolerance
+    implementation("io.quarkus:quarkus-smallrye-fault-tolerance")
 
 
     //Health Metrics
     implementation("io.quarkus:quarkus-smallrye-health")
     implementation("io.quarkus:quarkus-micrometer-registry-prometheus")
-    //
 
 
 }

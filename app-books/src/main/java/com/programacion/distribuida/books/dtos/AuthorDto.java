@@ -13,5 +13,4 @@ public class AuthorDto {
     private Integer id;
     private String name;
 
-
 }

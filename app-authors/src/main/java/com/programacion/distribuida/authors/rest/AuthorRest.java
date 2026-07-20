@@ -26,13 +26,12 @@ public class AuthorRest {
     Integer port;
 
     @GET
-    @Path("/authors")
     public List<Author> getAll() {
         return authorsRepository.listAll();
     }
 
     @GET
-    @Path("//authors/{id}")
+    @Path("/{id}")
     public Response getById(@PathParam("id") Integer id) {
         return authorsRepository.findByIdOptional(id)
                 .map(it -> {
@@ -44,13 +43,10 @@ public class AuthorRest {
                 .build();
     }
 
-    // Contador para simular fallos transitorios: las primeras llamadas fallan
-    // y luego se recupera, de forma que @Retry (y el circuit breaker de
-    // app-books) tengan algo real que reintentar.
     private final AtomicInteger index = new AtomicInteger(0);
 
     @GET
-    @Path("/authors/find/{isbn}")
+    @Path("/find/{isbn}")
     public List<AuthorDto> findByBook(@PathParam("isbn") String isbn) {
         int valor = index.getAndIncrement();
         if(valor!=5) {
@@ -69,7 +65,6 @@ public class AuthorRest {
     }
 
     @POST
-    @Path("/authors")
     public Response create(Author author) {
         authorsRepository.persist(author);
         var uri = UriBuilder.fromResource(AuthorRest.class)
@@ -79,7 +74,7 @@ public class AuthorRest {
     }
 
     @PUT
-    @Path("/authors/{id}")
+    @Path("/{id}")
     public Response update(@PathParam("id") Integer id, Author updated) {
         return authorsRepository.findByIdOptional(id)
                 .map(author -> {
@@ -91,7 +86,7 @@ public class AuthorRest {
     }
 
     @DELETE
-    @Path("/authors/{id}")
+    @Path("/{id}")
     public Response delete(@PathParam("id") Integer id) {
         boolean deleted = authorsRepository.deleteById(id);
         if (!deleted) {

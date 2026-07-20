@@ -27,11 +27,11 @@ public interface AuthorRestClient {
     @Fallback(fallbackMethod = "fallbackFindByBook")
     List<AuthorDto> findByBook(@PathParam("isbn") String isbn);
 
-    default List<AuthorDto> fallbackFindByBook(String isbn) {
-        AuthorDto author = AuthorDto.builder()
-                .id(0)
-                .name("Autor no disponible (fallback)")
-                .build();
-        return List.of(author);
-    }
+//    default List<AuthorDto> fallbackFindByBook(String isbn) {
+//        AuthorDto author = AuthorDto.builder()
+//                .id(0)
+//                .name("Autor no disponible (fallback)")
+//                .build();
+//        return List.of(author);
+//    }
 }

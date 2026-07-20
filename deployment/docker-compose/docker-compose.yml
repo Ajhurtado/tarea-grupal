@@ -40,6 +40,7 @@ services:
     depends_on:
       - consul
 
+
   app-authors:
     build:
       context: ../../app-authors
@@ -75,6 +76,7 @@ services:
       CONSUL_HOST: consul
       CONSUL_PORT: 8500
       QUARKUS_FLYWAY_MIGRATE_AT_START: "true"
+      AUTHORS_URL: http://app-authors:8070
     ports:
       - "8080:8080"
 #    depends_on:

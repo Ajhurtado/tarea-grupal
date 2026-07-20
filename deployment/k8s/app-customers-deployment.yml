@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-customers
+  namespace: books-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: app-customers }
+  template:
+    metadata:
+      labels: { app: app-customers }
+    spec:
+      containers:
+        - name: app-customers
+          image: app-customers:1.0-SNAPSHOT
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8090
+          envFrom:
+            - configMapRef: { name: books-config }
+            - secretRef: { name: books-secret }
+          env:
+            - name: SERVER_PORT
+              value: "8090"
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8090 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8090 }
+            initialDelaySeconds: 25
+            periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-customers
+  namespace: books-app
+spec:
+  selector: { app: app-customers }
+  ports:
+    - port: 8090
+      targetPort: 8090

@@ -1,3 +1,5 @@
+DELETE FROM customers;
+
 INSERT INTO customers (first_name, last_name, email, phone, address, created_at)
 VALUES ('Ana', 'Torres', 'ana.torres@example.com', '0991111111', 'Av. Amazonas N34-12, Quito', NOW()),
        ('Luis', 'Pérez', 'luis.perez@example.com', '0992222222', 'Av. 6 de Diciembre N24-50, Quito', NOW()),

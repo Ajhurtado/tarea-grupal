@@ -5,6 +5,10 @@ spring:
 
   application:
     name: app-customers
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:import.sql
   datasource:
     url: jdbc:postgresql://localhost:5432/books20262026
     username: postgres
@@ -13,7 +17,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: false
+    show-sql: true
+    #defer-datasource-initialization: true
   cloud:
     consul:
       host: localhost

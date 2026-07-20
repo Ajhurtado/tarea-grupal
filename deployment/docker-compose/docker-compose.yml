@@ -11,6 +11,12 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    # Agregamos healthcheck para avisar cuándo está listo para conexiones reales
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d books-db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   consul:
     image: hashicorp/consul:1.15
@@ -48,9 +54,14 @@ services:
       QUARKUS_FLYWAY_MIGRATE_AT_START: "true"
     ports:
       - "8070:8070"
+#    depends_on:
+#      - postgres
+#      - consul
     depends_on:
-      - postgres
-      - consul
+      postgres:
+        condition: service_healthy # Espera el healthcheck
+      consul:
+        condition: service_started
 
   app-books:
     build:
@@ -66,10 +77,17 @@ services:
       QUARKUS_FLYWAY_MIGRATE_AT_START: "true"
     ports:
       - "8080:8080"
+#    depends_on:
+#      - postgres
+#      - consul
+#      - app-authors
     depends_on:
-      - postgres
-      - consul
-      - app-authors
+      postgres:
+        condition: service_healthy
+      consul:
+        condition: service_started
+      app-authors:
+        condition: service_started
 
   app-customers:
     build:
@@ -80,21 +98,26 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
       SERVER_PORT: 8090
-      CONSUL_HOST: consul
-      CONSUL_PORT: 8500
+      SPRING_CLOUD_CONSUL_HOST: consul
+      SPRING_CLOUD_CONSUL_PORT: 8500
     ports:
       - "8090:8090"
-    depends_on:
-      - postgres
-      - consul
-
-#  app-web:
-#    build:
-#      context: ../../app-web
-#    ports:
-#      - "5173:80"
 #    depends_on:
-#      - traefik
+#      - postgres
+#      - consul
+    depends_on:
+      postgres:
+        condition: service_healthy
+      consul:
+        condition: service_started
+  app-web:
+    build:
+      context: ../../app-web
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - traefik
 
 volumes:
   postgres_data:
